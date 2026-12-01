@@ -225,6 +225,12 @@ var RANKS = [
 
 var app = document.getElementById("app");
 document.getElementById("back").href = SITE_URL;
+document.getElementById("back").addEventListener("click", function (e) {
+  // Only ask when a question is on screen and its timer is still running.
+  if (game && game.active && !game.answered) {
+    if (!window.confirm("Leave the game? Your progress in this game will be lost.")) e.preventDefault();
+  }
+});
 var BOARD_KEY = "wedding-trivia-board";
 var game = null;
 
@@ -332,12 +338,14 @@ function showQuestion() {
     fill.className = left <= 5 ? "low" : "";
     if (left <= 0) choose(-1);
   }
+  game.active = true;
   game.timer = setInterval(tick, 100);
   tick();
 
   function choose(idx) {
     if (game.answered) return;
     game.answered = true;
+    game.active = false;
     clearInterval(game.timer);
     var left = Math.max(0, deadline - Date.now()) / 1000;
     var isRight = idx >= 0 && q.options[idx].correct;
