@@ -145,9 +145,13 @@
   tr.me td { background: var(--cream); font-weight: bold; }
   .small { font-size: 14px; color: var(--label); }
   a { color: var(--accent); }
+  .topbar { text-align: center; padding: 14px 18px 0; font-size: 14px; letter-spacing: 0.08em; }
+  .topbar a { color: var(--label); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .topbar a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 </style>
 </head>
 <body>
+<header class="topbar"><a id="back" href="https://therobustellinis.com">&larr; Back to the wedding site</a></header>
 <main id="app"></main>
 
 <script>
@@ -220,6 +224,7 @@ var RANKS = [
    ========================================================== */
 
 var app = document.getElementById("app");
+document.getElementById("back").href = SITE_URL;
 var BOARD_KEY = "wedding-trivia-board";
 var game = null;
 
