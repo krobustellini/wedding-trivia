@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Well Do You Know Issy &amp; Kaedon?</title>
+<style>
+  :root {
+    --cream: #f6f1ea;
+    --card: #fffdf9;
+    --line: #e3d8c8;
+    --ink: #3b2f27;
+    --label: #7a5f4b;
+    --accent: #5b4636;
+    --good: #4f7a4f;
+    --good-bg: #e6f0e3;
+    --bad: #a54a3f;
+    --bad-bg: #f6e3df;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.5;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 18px 48px;
+    text-align: center;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 22px;
+    box-shadow: 0 6px 24px rgba(91, 70, 54, 0.08);
+  }
+  .label {
+    color: var(--label);
+    font-size: 14px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+  }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; font-weight: normal; }
+  h2 { font-size: 24px; line-height: 1.3; margin: 8px 0 18px; font-weight: normal; }
+  p { margin: 0 0 16px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 22px auto; width: 60%; }
+  input[type=text] {
+    width: 100%;
+    max-width: 320px;
+    padding: 12px 14px;
+    font: inherit;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+  .btn {
+    background: var(--accent);
+    color: var(--cream);
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 28px;
+    margin: 6px;
+    letter-spacing: 0.04em;
+  }
+  .btn:hover { filter: brightness(1.15); }
+  .btn.ghost {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--label);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+  .bar > div { height: 100%; width: 100%; background: var(--accent); }
+  .bar > div.low { background: var(--bad); }
+  .opts { display: grid; gap: 10px; text-align: left; }
+  .opt {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 13px 14px;
+    text-align: left;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--accent); }
+  .opt:disabled { cursor: default; }
+  .opt .k {
+    flex: 0 0 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--label);
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+  }
+  .opt.right { background: var(--good-bg); border-color: var(--good); }
+  .opt.wrong { background: var(--bad-bg); border-color: var(--bad); }
+  .msg { min-height: 26px; margin: 16px 0 4px; font-style: italic; color: var(--label); }
+  .big { font-size: 54px; line-height: 1; margin: 6px 0 4px; }
+  .rank {
+    display: inline-block;
+    margin: 6px 0 14px;
+    padding: 8px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 4px; font-size: 16px; }
+  th {
+    color: var(--label);
+    font-weight: normal;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  td { padding: 8px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+  td.n, th.n { text-align: right; }
+  tr.me td { background: var(--cream); font-weight: bold; }
+  .small { font-size: 14px; color: var(--label); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script>
+/* ==========================================================
+   EDIT THIS SECTION TO CHANGE THE GAME
+   ========================================================== */
+
+var SITE_URL = "https://therobustellinis.com";
+
+/* Paste your Google Apps Script web address between the quotes to turn on
+   the shared scoreboard (all guests' scores in one Google Sheet).
+   Leave it empty ("") and each guest only sees their own scores. */
+var SHEET_URL = "https://script.google.com/macros/s/AKfycbyNOc-g6zn3VGxSuZuMvkH0OEA_Cd07REjOhCynYDZMaR8kIVUdkxd7OggOz-W0YNPI/exec";
+var TIME_PER_QUESTION = 15;    // seconds for each question
+var QUESTIONS_PER_GAME = 10;   // how many questions each guest gets
+
+/* Each question has:
+     q:       the question
+     options: exactly four answers
+     answer:  which option is correct (0 = first, 1 = second, 2 = third, 3 = fourth)
+   Questions that start with [EDIT] are placeholders. Replace them with your own.
+   The answers are shuffled automatically, so the order here doesn't matter. */
+var QUESTIONS = [
+  { q: "In which California town is the wedding being held?",
+    options: ["Montague", "Redding", "Yreka", "Mount Shasta"], answer: 0 },
+  { q: "What year is the wedding?",
+    options: ["2026", "2027", "2028", "2029"], answer: 1 },
+  { q: "What time does the ceremony begin?",
+    options: ["3 PM", "4 PM", "5:30 PM", "6 PM"], answer: 1 },
+  { q: "[EDIT] Where did Issy and Kaedon go on their first date?",
+    options: ["Correct answer", "Wrong answer", "Wrong answer", "Wrong answer"], answer: 0 },
+  { q: "[EDIT] Who said \"I love you\" first?",
+    options: ["Correct answer", "Wrong answer", "Wrong answer", "Wrong answer"], answer: 0 },
+  { q: "[EDIT] Where did Kaedon propose?",
+    options: ["Correct answer", "Wrong answer", "Wrong answer", "Wrong answer"], answer: 0 },
+  { q: "[EDIT] What is Issy's favorite food?",
+    options: ["Correct answer", "Wrong answer", "Wrong answer", "Wrong answer"], answer: 0 },
+  { q: "[EDIT] What is Kaedon's favorite food?",
+    options: ["Correct answer", "Wrong answer", "Wrong answer", "Wrong answer"], answer: 0 },
+  { q: "[EDIT] What was the first trip Issy and Kaedon took together?",
+    options: ["Correct answer", "Wrong answer", "Wrong answer", "Wrong answer"], answer: 0 },
+  { q: "[EDIT] What do Issy and Kaedon do most weekends?",
+    options: ["Correct answer", "Wrong answer", "Wrong answer", "Wrong answer"], answer: 0 }
+];
+
+/* Ranks are based on how many answers a guest gets right.
+   "min" is the share of questions answered correctly (1 = all of them). */
+var RANKS = [
+  { min: 1.0, title: "Maid of Honor / Best Man Material", blurb: "A perfect score. You know us better than we know ourselves." },
+  { min: 0.8, title: "Inner Circle",      blurb: "You've clearly been paying attention. Front row seat for you." },
+  { min: 0.6, title: "Close Friend",      blurb: "Solid. You'd definitely make the good table." },
+  { min: 0.4, title: "Plus-One",          blurb: "Not bad! You know enough to survive the reception." },
+  { min: 0.2, title: "Distant Cousin",    blurb: "You came for the cake, and we respect that." },
+  { min: 0.0, title: "Wedding Crasher",   blurb: "Who invited you? (Kidding. Please stay for dinner.)" }
+];
+
+/* ==========================================================
+   GAME CODE (you shouldn't need to change anything below)
+   ========================================================== */
+
+var app = document.getElementById("app");
+var BOARD_KEY = "wedding-trivia-board";
+var game = null;
+
+function el(tag, attrs) {
+  var e = document.createElement(tag);
+  attrs = attrs || {};
+  for (var k in attrs) {
+    if (k === "class") e.className = attrs[k];
+    else if (k.indexOf("on") === 0) e.addEventListener(k.slice(2), attrs[k]);
+    else e.setAttribute(k, attrs[k]);
+  }
+  for (var i = 2; i < arguments.length; i++) e.append(arguments[i]);
+  return e;
+}
+
+function clear() { app.textContent = ""; window.scrollTo(0, 0); }
+
+function shuffle(a) {
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function loadBoard() {
+  try { return JSON.parse(localStorage.getItem(BOARD_KEY)) || []; }
+  catch (e) { return []; }
+}
+
+function saveBoard(list) {
+  try { localStorage.setItem(BOARD_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+function rankFor(ratio) {
+  for (var i = 0; i < RANKS.length; i++) if (ratio >= RANKS[i].min) return RANKS[i];
+  return RANKS[RANKS.length - 1];
+}
+
+/* ---------- Start screen ---------- */
+function showStart() {
+  clear();
+  var input = el("input", { type: "text", maxlength: "20", placeholder: SHEET_URL ? "First name or nickname" : "Your name", "aria-label": "Your name" });
+  var n = Math.min(QUESTIONS_PER_GAME, QUESTIONS.length);
+  app.append(el("div", { class: "card" },
+    el("p", { class: "label" }, "Wedding Trivia"),
+    el("h1", {}, "How Well Do You Know Issy & Kaedon?"),
+    el("p", {}, n + " questions. " + TIME_PER_QUESTION + " seconds each. Faster answers earn more points."),
+    el("hr"),
+    input,
+    SHEET_URL ? el("p", { class: "small" }, "Your name and score will appear on the shared scoreboard.") : el("span"),
+    el("div", {},
+      el("button", { class: "btn", onclick: function () { startGame(input.value); } }, "Start"),
+      el("button", { class: "btn ghost", onclick: function () { showBoard(null); } }, "Scoreboard")
+    ),
+    el("p", { class: "small" }, el("a", { href: SITE_URL }, "Back to the wedding site"))
+  ));
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") startGame(input.value); });
+}
+
+/* ---------- Game ---------- */
+function startGame(name) {
+  var picked = shuffle(QUESTIONS).slice(0, Math.min(QUESTIONS_PER_GAME, QUESTIONS.length));
+  var qs = picked.map(function (q) {
+    var opts = q.options.map(function (text, i) { return { text: text, correct: i === q.answer }; });
+    return { q: q.q, options: shuffle(opts) };
+  });
+  game = { name: (name || "").trim() || "Guest", qs: qs, i: 0, score: 0, correct: 0, timer: null, answered: false };
+  showQuestion();
+}
+
+function showQuestion() {
+  clear();
+  var q = game.qs[game.i];
+  game.answered = false;
+
+  var fill = el("div");
+  var scoreEl = el("span", {}, "Score " + game.score);
+  var msg = el("div", { class: "msg", "aria-live": "polite" });
+  var nextWrap = el("div");
+  var optButtons = [];
+
+  var opts = el("div", { class: "opts" });
+  q.options.forEach(function (o, idx) {
+    var b = el("button", { class: "opt", onclick: function () { choose(idx); } },
+      el("span", { class: "k" }, "ABCD".charAt(idx)),
+      el("span", {}, o.text));
+    optButtons.push(b);
+    opts.append(b);
+  });
+
+  app.append(el("div", { class: "card" },
+    el("div", { class: "meta" }, el("span", {}, "Question " + (game.i + 1) + " of " + game.qs.length), scoreEl),
+    el("div", { class: "bar" }, fill),
+    el("h2", {}, q.q),
+    opts, msg, nextWrap
+  ));
+
+  var deadline = Date.now() + TIME_PER_QUESTION * 1000;
+  function tick() {
+    var left = Math.max(0, deadline - Date.now()) / 1000;
+    fill.style.width = (left / TIME_PER_QUESTION * 100) + "%";
+    fill.className = left <= 5 ? "low" : "";
+    if (left <= 0) choose(-1);
+  }
+  game.timer = setInterval(tick, 100);
+  tick();
+
+  function choose(idx) {
+    if (game.answered) return;
+    game.answered = true;
+    clearInterval(game.timer);
+    var left = Math.max(0, deadline - Date.now()) / 1000;
+    var right = q.options.findIndex(function (o) { return o.correct; });
+
+    optButtons.forEach(function (b, i) {
+      b.disabled = true;
+      if (i === right) b.classList.add("right");
+      else if (i === idx) b.classList.add("wrong");
+    });
+
+    if (idx === right) {
+      var pts = 100 + Math.round(100 * left / TIME_PER_QUESTION);
+      game.score += pts;
+      game.correct++;
+      msg.textContent = "Correct! +" + pts + " points";
+    } else if (idx === -1) {
+      msg.textContent = "Time's up!";
+    } else {
+      msg.textContent = "Not quite.";
+    }
+    scoreEl.textContent = "Score " + game.score;
+
+    var last = game.i === game.qs.length - 1;
+    nextWrap.append(el("button", { class: "btn", onclick: function () {
+      if (last) showResult(); else { game.i++; showQuestion(); }
+    } }, last ? "See Results" : "Next"));
+  }
+}
+
+/* ---------- Results & scoreboard ---------- */
+function showResult() {
+  clear();
+  var ratio = game.correct / game.qs.length;
+  var rank = rankFor(ratio);
+
+  var board = loadBoard();
+  var entry = { name: game.name, score: game.score, correct: game.correct, total: game.qs.length, id: Date.now() };
+  board.push(entry);
+  board.sort(function (a, b) { return b.score - a.score; });
+  board = board.slice(0, 10);
+  saveBoard(board);
+
+  var shareText = "I scored " + game.score + " on Issy & Kaedon's wedding trivia and earned the rank \"" +
+    rank.title + "\"! Can you beat me? " + SITE_URL;
+  var copyBtn = el("button", { class: "btn ghost", onclick: function () {
+    function done() { copyBtn.textContent = "Copied!"; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareText).then(done, function () { window.prompt("Copy your score:", shareText); });
+    } else { window.prompt("Copy your score:", shareText); }
+  } }, "Copy my score");
+
+  var holder = el("div", {}, boardTable(board, entry.id));
+  app.append(el("div", { class: "card" },
+    el("p", { class: "label" }, "Final Score"),
+    el("div", { class: "big" }, String(game.score)),
+    el("p", { class: "small" }, game.correct + " of " + game.qs.length + " correct"),
+    el("div", { class: "rank" }, rank.title),
+    el("p", {}, rank.blurb),
+    el("hr"),
+    holder,
+    el("div", {},
+      el("button", { class: "btn", onclick: showStart }, "Play Again"),
+      copyBtn
+    ),
+    SHEET_URL ? el("span") : el("p", { class: "small" }, "This scoreboard is saved on this device only."),
+    el("p", { class: "small" }, el("a", { href: SITE_URL }, "Back to the wedding site"))
+  ));
+
+  if (SHEET_URL) {
+    holder.textContent = "Sending your score...";
+    submitScore(entry, rank.title)
+      .catch(function () {})
+      .then(fetchShared)
+      .then(function (rows) { renderShared(holder, rows, entry.name); })
+      .catch(function () {
+        holder.textContent = "";
+        holder.append(boardTable(board, entry.id),
+          el("p", { class: "small" }, "Couldn't reach the shared scoreboard. Showing this device's scores."));
+      });
+  }
+}
+
+/* ---------- Shared scoreboard (Google Sheet) ---------- */
+function submitScore(entry, rankTitle) {
+  return fetch(SHEET_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ name: entry.name, score: entry.score, correct: entry.correct, total: entry.total, rank: rankTitle })
+  });
+}
+
+function fetchShared() {
+  var url = SHEET_URL + (SHEET_URL.indexOf("?") > -1 ? "&" : "?") + "t=" + Date.now();
+  return fetch(url).then(function (r) { return r.json(); });
+}
+
+function renderShared(holder, rows, myName) {
+  holder.textContent = "";
+  if (!Array.isArray(rows)) throw new Error("bad data");
+  var me = (myName || "").toLowerCase();
+  var list = rows.map(function (r, i) {
+    return { name: String(r.name), score: Number(r.score), correct: Number(r.correct), total: Number(r.total), id: i };
+  });
+  var mine = -1;
+  list.forEach(function (r, i) { if (mine === -1 && me && r.name.toLowerCase() === me) mine = i; });
+  holder.append(el("p", { class: "label" }, "Everyone's Top Scores"), boardTable(list, mine));
+}
+
+function boardTable(board, highlightId) {
+  if (!board.length) return el("p", { class: "small" }, "No scores yet. Be the first!");
+  var tbody = el("tbody");
+  board.forEach(function (r, i) {
+    var tr = el("tr", r.id === highlightId ? { class: "me" } : {},
+      el("td", {}, String(i + 1)),
+      el("td", {}, r.name),
+      el("td", { class: "n" }, r.correct + "/" + r.total),
+      el("td", { class: "n" }, String(r.score)));
+    tbody.append(tr);
+  });
+  return el("table", {},
+    el("thead", {}, el("tr", {},
+      el("th", {}, "#"), el("th", {}, "Name"), el("th", { class: "n" }, "Right"), el("th", { class: "n" }, "Score"))),
+    tbody);
+}
+
+function showBoard() {
+  clear();
+  var holder = el("div", {}, boardTable(loadBoard(), null));
+  app.append(el("div", { class: "card" },
+    el("p", { class: "label" }, "Scoreboard"),
+    el("h1", {}, "Top Scores"),
+    holder,
+    el("div", {}, el("button", { class: "btn", onclick: showStart }, "Back")),
+    SHEET_URL ? el("span") : el("p", { class: "small" }, "Scores are saved on this device only.")
+  ));
+  if (SHEET_URL) {
+    holder.textContent = "Loading scores...";
+    fetchShared()
+      .then(function (rows) { renderShared(holder, rows, ""); })
+      .catch(function () {
+        holder.textContent = "";
+        holder.append(boardTable(loadBoard(), null),
+          el("p", { class: "small" }, "Couldn't reach the shared scoreboard. Showing this device's scores."));
+      });
+  }
+}
+
+showStart();
+</script>
+</body>
+</html>
