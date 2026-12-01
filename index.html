@@ -166,9 +166,10 @@ var QUESTIONS_PER_GAME = 10;   // how many questions each guest gets
 
 /* Each question has:
      q:       the question
-     options: exactly four answers
-     answer:  which option is correct (0 = first, 1 = second, 2 = third, 3 = fourth)
-   Questions that start with [EDIT] are placeholders. Replace them with your own.
+     options: the answer choices (two to four)
+     answer:  which option is correct (0 = first, 1 = second, 2 = third, 3 = fourth).
+              Use a list like [0, 1] if more than one answer counts as correct.
+              A question can have 2, 3 or 4 options.
    The answers are shuffled automatically, so the order here doesn't matter. */
 var QUESTIONS = [
   { q: "In which California town is the wedding being held?",
@@ -177,20 +178,30 @@ var QUESTIONS = [
     options: ["2026", "2027", "2028", "2029"], answer: 1 },
   { q: "What time does the ceremony begin?",
     options: ["3 PM", "4 PM", "5:30 PM", "6 PM"], answer: 1 },
-  { q: "[EDIT] Where did Issy and Kaedon go on their first date?",
-    options: ["Correct answer", "Wrong answer", "Wrong answer", "Wrong answer"], answer: 0 },
-  { q: "[EDIT] Who said \"I love you\" first?",
-    options: ["Correct answer", "Wrong answer", "Wrong answer", "Wrong answer"], answer: 0 },
-  { q: "[EDIT] Where did Kaedon propose?",
-    options: ["Correct answer", "Wrong answer", "Wrong answer", "Wrong answer"], answer: 0 },
-  { q: "[EDIT] What is Issy's favorite food?",
-    options: ["Correct answer", "Wrong answer", "Wrong answer", "Wrong answer"], answer: 0 },
-  { q: "[EDIT] What is Kaedon's favorite food?",
-    options: ["Correct answer", "Wrong answer", "Wrong answer", "Wrong answer"], answer: 0 },
-  { q: "[EDIT] What was the first trip Issy and Kaedon took together?",
-    options: ["Correct answer", "Wrong answer", "Wrong answer", "Wrong answer"], answer: 0 },
-  { q: "[EDIT] What do Issy and Kaedon do most weekends?",
-    options: ["Correct answer", "Wrong answer", "Wrong answer", "Wrong answer"], answer: 0 }
+  { q: "Where did Issy and Kaedon go on their first date?",
+    options: ["Sushi", "Movie", "Park", "Coffee"], answer: [0, 1] },
+  { q: "Who said \"I love you\" first?",
+    options: ["Kaedon", "Issy"], answer: 0 },
+  { q: "In which state did Kaedon propose?",
+    options: ["Washington", "California", "Oregon", "Idaho"], answer: 0 },
+  { q: "What is Issy's favorite food?",
+    options: ["Sushi", "Pizza", "Steak", "Shrimp"], answer: 0 },
+  { q: "What is Kaedon's favorite food?",
+    options: ["Pizza", "Hamburgers", "Fish", "Pancakes"], answer: 0 },
+  { q: "Where did Issy and Kaedon take their first trip together?",
+    options: ["Boise, ID", "Portland, OR", "Seattle, WA", "San Francisco, CA"], answer: 0 },
+  { q: "What do Issy and Kaedon do most weekends?",
+    options: ["Spend time with cats", "Go on bike rides", "Cook meals together", "Watch movies"], answer: 0 },
+  { q: "Who is the better driver?",
+    options: ["Kaedon", "Issy"], answer: 0 },
+  { q: "What was the first movie Issy and Kaedon watched together?",
+    options: ["Barbie Movie", "Oppenheimer", "The Eras Tour Movie", "Pitch Perfect"], answer: 0 },
+  { q: "How long were Issy and Kaedon together before they got engaged?",
+    options: ["2.5 years", "1.5 years", "3.5 years", "4.5 years"], answer: 0 },
+  { q: "Which of these are the names of Issy and Kaedon's cats?",
+    options: ["Walt", "Winnie", "Smirks", "Boots"], answer: [0, 1] },
+  { q: "Where is Issy's dream vacation?",
+    options: ["Italy", "Germany", "Romania", "Russia"], answer: 0 }
 ];
 
 /* Ranks are based on how many answers a guest gets right.
@@ -274,7 +285,8 @@ function showStart() {
 function startGame(name) {
   var picked = shuffle(QUESTIONS).slice(0, Math.min(QUESTIONS_PER_GAME, QUESTIONS.length));
   var qs = picked.map(function (q) {
-    var opts = q.options.map(function (text, i) { return { text: text, correct: i === q.answer }; });
+    var ok = [].concat(q.answer);
+    var opts = q.options.map(function (text, i) { return { text: text, correct: ok.indexOf(i) !== -1 }; });
     return { q: q.q, options: shuffle(opts) };
   });
   game = { name: (name || "").trim() || "Guest", qs: qs, i: 0, score: 0, correct: 0, timer: null, answered: false };
@@ -323,15 +335,15 @@ function showQuestion() {
     game.answered = true;
     clearInterval(game.timer);
     var left = Math.max(0, deadline - Date.now()) / 1000;
-    var right = q.options.findIndex(function (o) { return o.correct; });
+    var isRight = idx >= 0 && q.options[idx].correct;
 
     optButtons.forEach(function (b, i) {
       b.disabled = true;
-      if (i === right) b.classList.add("right");
+      if (q.options[i].correct) b.classList.add("right");
       else if (i === idx) b.classList.add("wrong");
     });
 
-    if (idx === right) {
+    if (isRight) {
       var pts = 100 + Math.round(100 * left / TIME_PER_QUESTION);
       game.score += pts;
       game.correct++;
