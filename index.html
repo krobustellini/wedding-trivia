@@ -481,7 +481,28 @@ function showBoard() {
   }
 }
 
-showStart();
+/* ---------- Leaderboard-only page (game.robustellini.org/?board) ---------- */
+function showLeaderboardOnly() {
+  clear();
+  var holder = el("div", {}, "Loading scores...");
+  app.append(el("div", { class: "card" },
+    el("p", { class: "label" }, "Trivia Leaderboard"),
+    el("h1", {}, "Top Scores"),
+    holder,
+    el("div", {}, el("button", { class: "btn", onclick: function () { clearInterval(refresh); showStart(); } }, "Play the Trivia Game")),
+    el("p", { class: "small" }, "Updates every 30 seconds.")
+  ));
+  function load() {
+    fetchShared()
+      .then(function (rows) { renderShared(holder, rows, ""); })
+      .catch(function () { holder.textContent = "Couldn't load the scoreboard. Try again in a moment."; });
+  }
+  var refresh = setInterval(load, 30000);
+  load();
+}
+
+if (SHEET_URL && /[?&]board(&|=|$)/.test(location.search)) showLeaderboardOnly();
+else showStart();
 </script>
 </body>
 </html>
