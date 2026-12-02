@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Issy and Kaedon//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Issy & Kaedon's Wedding
+BEGIN:VEVENT
+UID:issy-kaedon-wedding-20270626@therobustellinis.com
+DTSTAMP:20261202T193000Z
+DTSTART:20270626T220000Z
+DTEND:20270627T040000Z
+SUMMARY:Issy & Kaedon's Wedding
+LOCATION:6739 Ball Mt. Little Shasta Rd.\, Montague\, CA
+DESCRIPTION:Guests arrive at 3:00 PM. Ceremony at 4:00 PM. Details: https://therobustellinis.com/event-details/
+URL:https://therobustellinis.com/event-details/
+END:VEVENT
+END:VCALENDAR
